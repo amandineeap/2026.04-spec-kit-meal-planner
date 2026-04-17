@@ -28,14 +28,14 @@ and testing of each story.
 
 **Purpose**: Project initialization, tooling, and build configuration
 
-- [ ] T001 Scaffold Vite + React + TypeScript project with `npm create vite@latest . -- --template react-ts`
-- [ ] T002 Install dependencies: `@sqlite.org/sqlite-wasm`, `@tailwindcss/vite`, `tailwindcss`, `react-router-dom`, `playwright`
-- [ ] T003 [P] Configure Vite in `vite.config.ts` with `@tailwindcss/vite` plugin and COOP/COEP headers for SQLite WASM (`Cross-Origin-Opener-Policy: same-origin`, `Cross-Origin-Embedder-Policy: require-corp`)
-- [ ] T004 [P] Configure Tailwind v4 in `src/index.css` with `@import "tailwindcss"` and `@theme` block for project colours
-- [ ] T005 [P] Configure Playwright in `playwright.config.ts` with baseURL `http://localhost:5173`, Chromium browser, test dir `tests/e2e/`
-- [ ] T006 [P] Create shared TypeScript interfaces in `src/types/index.ts`: `NutritionTarget`, `Recipe`, `Ingredient`, `RecipeIngredient`, `MealPlan`, `MealPlanRecipe`
-- [ ] T007 [P] Add npm scripts to `package.json`: `dev`, `build`, `preview`, `test:e2e`
-- [ ] T008 Install shadcn/ui canary via CLI and add components: Input, Button, Card, Badge, Progress, Alert, Table, Sheet
+- [x] T001 Scaffold Vite + React + TypeScript project with `npm create vite@latest . -- --template react-ts`
+- [x] T002 Install dependencies: `@sqlite.org/sqlite-wasm`, `@tailwindcss/vite`, `tailwindcss`, `react-router-dom`, `playwright`
+- [x] T003 [P] Configure Vite in `vite.config.ts` with `@tailwindcss/vite` plugin and COOP/COEP headers for SQLite WASM (`Cross-Origin-Opener-Policy: same-origin`, `Cross-Origin-Embedder-Policy: require-corp`)
+- [x] T004 [P] Configure Tailwind v4 in `src/index.css` with `@import "tailwindcss"` and `@theme` block for project colours
+- [x] T005 [P] Configure Playwright in `playwright.config.ts` with baseURL `http://localhost:5173`, Chromium browser, test dir `tests/e2e/`
+- [x] T006 [P] Create shared TypeScript interfaces in `src/types/index.ts`: `NutritionTarget`, `Recipe`, `Ingredient`, `RecipeIngredient`, `MealPlan`, `MealPlanRecipe`
+- [x] T007 [P] Add npm scripts to `package.json`: `dev`, `build`, `preview`, `test:e2e`
+- [x] T008 Install shadcn/ui canary via CLI and add components: Input, Button, Card, Badge, Progress, Alert, Table, Sheet
 
 ---
 
@@ -45,15 +45,15 @@ and testing of each story.
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T009 Implement SQLite WASM initialisation and OPFS persistence in `src/db/index.ts` (export `getDb(): Promise<SQLiteDB>` singleton)
-- [ ] T010 Implement database migrations in `src/db/migrations.ts`: create all 5 tables (`nutrition_targets`, `ingredients`, `recipes`, `recipe_ingredients`, `meal_plans`, `meal_plan_recipes`) with correct schema per `data-model.md`
-- [ ] T011 Create recipe seed data file `src/data/recipes-seed.json` with ≥10 lunch recipes and ≥10 dinner recipes, each with full ingredient lists and macro values per unit
-- [ ] T012 Implement seed runner in `src/db/migrations.ts` that inserts seed data on first launch (empty DB check) and runs all migrations idempotently
-- [ ] T013 [P] Implement `src/db/queries/nutritionTargets.ts`: `getActiveTarget()`, `upsertTarget(target)` functions
-- [ ] T014 [P] Implement `src/db/queries/recipes.ts`: `getRecipesByCategory(category)`, `getRecipeById(id)`, `getRecipeWithIngredients(id)` functions
-- [ ] T015 [P] Implement `src/db/queries/mealPlans.ts`: `getTodaysPlan()`, `createPlan(nutritionTargetId)`, `markPlanStale(planId)`, `addRecipeToPlan(planId, recipeId, slot)`, `swapRecipe(mealPlanRecipeId, newRecipeId)` functions
-- [ ] T016 Implement pure macro calculation functions in `src/services/macroCalculator.ts`: `derivedGrams(target)`, `recipeMacros(recipe)`, `planTotals(mealPlanRecipes)`, `isOverBudget(totals, target)` — no DOM or DB dependencies
-- [ ] T017 Set up React Router in `src/App.tsx` with routes: `/` → `TargetsPage`, `/meal-plan` → `MealPlanPage`; add DB init call on app mount
+- [x] T009 Implement SQLite WASM initialisation and OPFS persistence in `src/db/index.ts` (export `getDb(): Promise<SQLiteDB>` singleton)
+- [x] T010 Implement database migrations in `src/db/migrations.ts`: create all 5 tables (`nutrition_targets`, `ingredients`, `recipes`, `recipe_ingredients`, `meal_plans`, `meal_plan_recipes`) with correct schema per `data-model.md`
+- [x] T011 Create recipe seed data file `src/data/recipes-seed.json` with ≥10 lunch recipes and ≥10 dinner recipes, each with full ingredient lists and macro values per unit
+- [x] T012 Implement seed runner in `src/db/migrations.ts` that inserts seed data on first launch (empty DB check) and runs all migrations idempotently
+- [x] T013 [P] Implement `src/db/queries/nutritionTargets.ts`: `getActiveTarget()`, `upsertTarget(target)` functions
+- [x] T014 [P] Implement `src/db/queries/recipes.ts`: `getRecipesByCategory(category)`, `getRecipeById(id)`, `getRecipeWithIngredients(id)` functions
+- [x] T015 [P] Implement `src/db/queries/mealPlans.ts`: `getTodaysPlan()`, `createPlan(nutritionTargetId)`, `markPlanStale(planId)`, `addRecipeToPlan(planId, recipeId, slot)`, `swapRecipe(mealPlanRecipeId, newRecipeId)` functions
+- [x] T016 Implement pure macro calculation functions in `src/services/macroCalculator.ts`: `derivedGrams(target)`, `recipeMacros(recipe)`, `planTotals(mealPlanRecipes)`, `isOverBudget(totals, target)` — no DOM or DB dependencies
+- [x] T017 Set up React Router in `src/App.tsx` with routes: `/` → `TargetsPage`, `/meal-plan` → `MealPlanPage`; add DB init call on app mount
 
 **Checkpoint**: Foundation ready — user story implementation can now begin
 
@@ -69,7 +69,7 @@ saved values must reappear pre-filled.
 
 ### Tests for User Story 1 ⚠️ Write FIRST — ensure they FAIL before implementation
 
-- [ ] T018 [P] [US1] Write Playwright E2E spec `tests/e2e/nutrition-targets.spec.ts` covering:
+- [x] T018 [P] [US1] Write Playwright E2E spec `tests/e2e/nutrition-targets.spec.ts` covering:
   - First-time user sees targets form at `/`
   - Valid target saves and navigates to `/meal-plan`
   - Saved targets persist after page refresh
@@ -78,9 +78,9 @@ saved values must reappear pre-filled.
 
 ### Implementation for User Story 1
 
-- [ ] T019 [P] [US1] Build `src/components/NutritionTargetsForm.tsx`: controlled form with calorie input, three ratio inputs (fat/carb/protein %), live gram derivation display, ratio bar using `<Progress>`, inline validation errors using `<Alert>`, submit calls `onSave` prop
-- [ ] T020 [P] [US1] Build `src/pages/TargetsPage.tsx`: loads active target from DB on mount, renders `<NutritionTargetsForm>`, on save calls `upsertTarget()` then navigates to `/meal-plan`
-- [ ] T021 [US1] Wire up validation logic in `NutritionTargetsForm.tsx`: block submission when `fat_pct + carb_pct + protein_pct ≠ 100` (±0.01 tolerance) or `calorie_target ≤ 0`; show per-field errors
+- [x] T019 [P] [US1] Build `src/components/NutritionTargetsForm.tsx`: controlled form with calorie input, three ratio inputs (fat/carb/protein %), live gram derivation display, ratio bar using `<Progress>`, inline validation errors using `<Alert>`, submit calls `onSave` prop
+- [x] T020 [P] [US1] Build `src/pages/TargetsPage.tsx`: loads active target from DB on mount, renders `<NutritionTargetsForm>`, on save calls `upsertTarget()` then navigates to `/meal-plan`
+- [x] T021 [US1] Wire up validation logic in `NutritionTargetsForm.tsx`: block submission when `fat_pct + carb_pct + protein_pct ≠ 100` (±0.01 tolerance) or `calorie_target ≤ 0`; show per-field errors
 
 **Checkpoint**: User Story 1 fully functional — athlete can set and persist targets independently
 
@@ -97,7 +97,7 @@ macro columns; daily totals are within ±5% of configured targets.
 
 ### Tests for User Story 2 ⚠️ Write FIRST — ensure they FAIL before implementation
 
-- [ ] T022 [P] [US2] Write Playwright E2E spec `tests/e2e/meal-plan-generation.spec.ts` covering:
+- [x] T022 [P] [US2] Write Playwright E2E spec `tests/e2e/meal-plan-generation.spec.ts` covering:
   - Plan shows at least one lunch and one dinner after saving targets
   - Each recipe shows ingredient table with Ingredient, Qty, Unit, Calories, Fat, Carbs, Protein columns
   - Daily summary totals are present and within ±5% of target
@@ -106,10 +106,10 @@ macro columns; daily totals are within ±5% of configured targets.
 
 ### Implementation for User Story 2
 
-- [ ] T023 [P] [US2] Implement `src/services/mealPlanService.ts`: `generatePlan(nutritionTarget)` — selects one lunch and one dinner recipe from seed library, creates a `meal_plans` row and associated `meal_plan_recipes` rows; `getPlanWithDetails(planId)` — fetches plan with joined recipe + ingredient + macro data
-- [ ] T024 [P] [US2] Build `src/components/RecipeCard.tsx`: displays recipe name, ingredient `<Table>` (Ingredient / Qty / Unit / Cal / Fat / Carbs / Protein), recipe subtotal row, "Swap Recipe" button (emits `onSwap` prop)
-- [ ] T025 [US2] Build `src/components/MealPlanView.tsx`: renders lunch section and dinner section each with slot totals; renders `<RecipeCard>` for each recipe in slot; renders daily totals bar with `<Progress>` per macro; renders `<Alert>` over-budget warning when `isOverBudget` is true; renders stale banner with "Regenerate" action
-- [ ] T026 [US2] Build `src/pages/MealPlanPage.tsx`: on mount loads today's plan (or generates one if none exists); passes plan data to `<MealPlanView>`; handles "Regenerate" by calling `generatePlan()` and refreshing state
+- [x] T023 [P] [US2] Implement `src/services/mealPlanService.ts`: `generatePlan(nutritionTarget)` — selects one lunch and one dinner recipe from seed library, creates a `meal_plans` row and associated `meal_plan_recipes` rows; `getPlanWithDetails(planId)` — fetches plan with joined recipe + ingredient + macro data
+- [x] T024 [P] [US2] Build `src/components/RecipeCard.tsx`: displays recipe name, ingredient `<Table>` (Ingredient / Qty / Unit / Cal / Fat / Carbs / Protein), recipe subtotal row, "Swap Recipe" button (emits `onSwap` prop)
+- [x] T025 [US2] Build `src/components/MealPlanView.tsx`: renders lunch section and dinner section each with slot totals; renders `<RecipeCard>` for each recipe in slot; renders daily totals bar with `<Progress>` per macro; renders `<Alert>` over-budget warning when `isOverBudget` is true; renders stale banner with "Regenerate" action
+- [x] T026 [US2] Build `src/pages/MealPlanPage.tsx`: on mount loads today's plan (or generates one if none exists); passes plan data to `<MealPlanView>`; handles "Regenerate" by calling `generatePlan()` and refreshing state
 
 **Checkpoint**: User Stories 1 AND 2 both independently functional
 
@@ -126,7 +126,7 @@ correctly.
 
 ### Tests for User Story 3 ⚠️ Write FIRST — ensure they FAIL before implementation
 
-- [ ] T027 [P] [US3] Write Playwright E2E spec `tests/e2e/recipe-swap.spec.ts` covering:
+- [x] T027 [P] [US3] Write Playwright E2E spec `tests/e2e/recipe-swap.spec.ts` covering:
   - Clicking "Swap Recipe" opens the swap sheet with alternative recipes listed
   - Each alternative shows name, macros, and delta vs current recipe
   - Selecting an alternative closes the sheet and updates the plan
@@ -136,9 +136,9 @@ correctly.
 
 ### Implementation for User Story 3
 
-- [ ] T028 [P] [US3] Implement `src/services/recipeSwapService.ts`: `getAlternatives(currentRecipeId, slot, planId)` — returns recipes in the same slot excluding the current one, with delta macros; `executeSwap(mealPlanRecipeId, newRecipeId)` — updates `meal_plan_recipes` row, sets `original_recipe_id`, returns updated plan
-- [ ] T029 [P] [US3] Build `src/components/RecipeSwapSheet.tsx`: `<Sheet>` component listing alternative recipes with macro chips (`<Badge>`), delta indicators, over-budget warning chip, "Select" buttons, empty state message; emits `onSelect(recipeId)` and `onClose`
-- [ ] T030 [US3] Wire swap flow in `MealPlanPage.tsx`: on `onSwap` from `<RecipeCard>`, open `<RecipeSwapSheet>` for that recipe; on `onSelect`, call `executeSwap()` then refresh plan state; on `onClose`, dismiss sheet
+- [x] T028 [P] [US3] Implement `src/services/recipeSwapService.ts`: `getAlternatives(currentRecipeId, slot, planId)` — returns recipes in the same slot excluding the current one, with delta macros; `executeSwap(mealPlanRecipeId, newRecipeId)` — updates `meal_plan_recipes` row, sets `original_recipe_id`, returns updated plan
+- [x] T029 [P] [US3] Build `src/components/RecipeSwapSheet.tsx`: `<Sheet>` component listing alternative recipes with macro chips (`<Badge>`), delta indicators, over-budget warning chip, "Select" buttons, empty state message; emits `onSelect(recipeId)` and `onClose`
+- [x] T030 [US3] Wire swap flow in `MealPlanPage.tsx`: on `onSwap` from `<RecipeCard>`, open `<RecipeSwapSheet>` for that recipe; on `onSelect`, call `executeSwap()` then refresh plan state; on `onClose`, dismiss sheet
 
 **Checkpoint**: All three user stories independently functional
 
@@ -148,11 +148,11 @@ correctly.
 
 **Purpose**: Improvements affecting multiple stories, UX polish, validation
 
-- [ ] T031 [P] Add `window.__db` test hook in `src/db/index.ts` gated by `import.meta.env.VITE_TEST_MODE === 'true'` for Playwright test seeding
+- [x] T031 [P] Add `window.__db` test hook in `src/db/index.ts` gated by `import.meta.env.VITE_TEST_MODE === 'true'` for Playwright test seeding
 - [ ] T032 [P] Add Playwright fixture in `tests/e2e/fixtures.ts` that seeds the DB via `window.__db` before each test (clean state per test)
-- [ ] T033 [P] Add stale plan detection in `src/pages/MealPlanPage.tsx`: listen for nutrition target changes and call `markPlanStale(planId)` when targets are updated
-- [ ] T034 [P] Add loading states and skeleton loaders to `MealPlanPage.tsx` and `TargetsPage.tsx` for async DB operations
-- [ ] T035 [P] Add error boundary in `src/App.tsx` with fallback UI for SQLite WASM init failure (e.g., browser without OPFS support)
+- [x] T033 [P] Add stale plan detection in `src/pages/MealPlanPage.tsx`: listen for nutrition target changes and call `markPlanStale(planId)` when targets are updated
+- [x] T034 [P] Add loading states and skeleton loaders to `MealPlanPage.tsx` and `TargetsPage.tsx` for async DB operations
+- [x] T035 [P] Add error boundary in `src/App.tsx` with fallback UI for SQLite WASM init failure (e.g., browser without OPFS support)
 - [ ] T036 Run quickstart.md validation checklist and fix any deviations
 - [ ] T037 [P] Update `CLAUDE.md` with final project structure and any implementation notes
 
